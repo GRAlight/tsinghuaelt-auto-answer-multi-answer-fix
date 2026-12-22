@@ -137,10 +137,10 @@
       .trim();
   }
 
-  // 填空答案若用分号、逗号或斜杠列出多个可接受答案（如 "A; B; C"、"A；B"、"A, B"、"A，B"、"A / B"），只取第一个分隔符之前的内容（保留空格及其他符号，不裁剪首尾）
+  // 填空答案若用分号或斜杠列出多个可接受答案（如 "A; B; C"、"A；B"、"A / B"），只取第一个分隔符之前的内容（保留空格及其他符号，不裁剪首尾）
   function firstFillAnswer(s) {
     const t = String(s == null ? "" : s);
-    return t.split(/[;；,，\/／]/)[0];
+    return t.split(/[;；\/／]/)[0];
   }
 
   function parseMaybeJson(s) {
