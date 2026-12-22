@@ -12,7 +12,7 @@
 
 ### 1. 装油猴插件
 - Edge：打开 [Edge 加载项](https://microsoftedge.microsoft.com/addons) 搜 **Tampermonkey** → 获取
-  打开 [管理扩展](edge://extensions/) ，在我的扩展中打开油猴插件，勾选`运行用户脚本`选项
+   打开 [管理扩展](edge://extensions/) ，在我的扩展中打开油猴插件，勾选`运行用户脚本`选项
 - Chrome：打开 [Chrome 应用商店](https://chromewebstore.google.com/) 搜 **Tampermonkey** → 添加
 - 也可以装 **Violentmonkey**（暴力猴），同样能用
 
