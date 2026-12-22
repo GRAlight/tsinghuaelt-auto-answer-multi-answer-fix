@@ -19,7 +19,7 @@
 
 **最快：** 装了 Tampermonkey 之后，直接点下面的链接，油猴会自动弹出安装页 → 点「安装」。
 
-👉 **[点我安装脚本](https://raw.githubusercontent.com/wwwwwws23p/tsinghuaelt-auto-answer/main/tsinghuaelt-auto.user.js)**
+👉 **[点我安装脚本](https://raw.githubusercontent.com/GRAlight/tsinghuaelt-auto-answer-multi-answer-fix/main/tsinghuaelt-auto.user.js)**
 
 **手动导入：**
 1. 点浏览器工具栏的油猴图标 → **管理面板**
