@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         清华社英语在线（智慧版）自动答题助手
 // @namespace    https://www.tsinghuaelt.com/
-// @version      1.4.1
+// @version      1.4.1-fix.1
 // @description  自动完成清华社英语在线（智慧版）课程练习：读出标准答案直接提交；可自定正确率与做题速度；口语录音题可直接补一份满分评分单，不用真的录音。
 // @author       you
 // @match        https://www.tsinghuaelt.com/*
@@ -14,7 +14,7 @@
 
   /* ============================ 配置 ============================ */
   const API = "https://zhjyapi.tsinghuaelt.com/elt-user";
-  const VERSION = "1.4.1";
+  const VERSION = "1.4.1-fix.1";
 
   // 口语类（要录音、会判分）
   // 平台的口语分是前端播完录音后由驰声云算出，再和答案一起提交的；
@@ -137,6 +137,12 @@
       .trim();
   }
 
+  // 填空答案若用分号、逗号或斜杠列出多个可接受答案（如 "A; B; C"、"A；B"、"A, B"、"A，B"、"A / B"），只取第一个分隔符之前的内容（保留空格及其他符号，不裁剪首尾）
+  function firstFillAnswer(s) {
+    const t = String(s == null ? "" : s);
+    return t.split(/[;；,，\/／]/)[0];
+  }
+
   function parseMaybeJson(s) {
     if (typeof s !== "string") return s;
     const t = s.trim();
@@ -189,7 +195,7 @@
     ) {
       const arr = parseMaybeJson(raw);
       if (Array.isArray(arr)) {
-        return JSON.stringify(arr.map((x) => ({ idx: x.idx, answer: plain(x.standardAnswer ?? x.val ?? "") })));
+        return JSON.stringify(arr.map((x) => ({ idx: x.idx, answer: firstFillAnswer(plain(x.standardAnswer ?? x.val ?? "")) })));
       }
       return "";
     }
